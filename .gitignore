@@ -7,6 +7,11 @@
 !*.webp
 !tools/**/*.py
 !tools/**/*.sh
+!tools/**/*.js
+!tools/**/*.html
+!tools/**/*.abc
+!tools/**/*.txt
+!tools/**/*.json
 !README.md
 !LICENSE.md
 !.gitignore
