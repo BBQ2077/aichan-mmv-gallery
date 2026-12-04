@@ -1,0 +1,9 @@
+{
+ "style": "Mandarin, dark baroque orchestral trap, epic cinematic hip hop, harpsichord ostinato, staccato strings, pipe organ, choir, heavy 808 bass, trap hi-hats, war drums, female vocal, cool confident, female rap, D minor, 140 BPM",
+ "lyrics": "[Verse]\n烛火舔亮 银器的光芒\n巨人围著棋盘 笑得张狂\n托盘底下 藏一点锋芒\n角落的小兵 从不声张\n\n[Verse]\n封了航道 剪了船缆\n改写棋规 条条对我宣判\n乌鸦偷走 我的棋谱和算盘\n锁匠撬开窗 把黑白都对换\n亲手教的骑士 转身就背叛\n盘外招 毒下进我的茶碗\n满城押注 这颗兵撑不过今晚\n我擦掉血 笑了 下一步 翻盘\n\n[Chorus]\n一步一格 永不回头\n黑白之间 独自行走\n谁说弃子 不能封侯\n走到尽头 我就是后\n\n[Verse]\n咽下了苦胆 换一身冷静\n东边敬酒 西边逢迎\n他们互挖陷阱 我在裂缝里穿行\n等天平一斜 你们才会清醒\n\n[Verse]\n做了过河卒子 只能拼命往前跑\n你封的每条路 全被我凿成地道\n地窖里的火种 烧成了破晓\n偷走的棋谱 偏偏少了最后一招\n倒戈的骑士 跪在雨里求饶\n亲手写的棋规 成了你们的牢\n巨人终于低头 看见我在笑\n踏上最后一格 王冠为我戴好\n\n[Chorus]\n一步一格 永不回头\n黑白之间 独自行走\n如今弃子 已经封侯\n将军 你的王 无路可走",
+ "cot": "full",
+ "duration": 215.0,
+ "lm_seed": 808,
+ "seed": 808,
+ "steps": 32
+}

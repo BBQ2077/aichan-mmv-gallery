@@ -1,0 +1,101 @@
+X:1
+T:
+M:2/4
+L:1/32
+Q:1/4=70
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:D#m
+% intro
+V: Vocal
+z12"D#m"z4|"D#m"z16|"D#m"z16|"D#m"z16|
+V: Ins
+Z|d8a8|g2a2b4a8|d4a4g4e4|
+V: Vocal
+"D#m"z16|"B"z16|"B"z16|"G#m"z16|
+V: Ins
+f2g2f2e2d8|d8a8|g2a2b4a8|d4a4g4e4|
+V: Vocal
+"A#sus4"z8"D#m"z8|
+V: Ins
+f2g2f2e2d8|
+% verse
+V: Vocal
+"D#m"d4d4d4d2A2|"D#m"A4c4A4A2G2|"D#m"A4A4A2G2A2G2|"D#m"A4D4z8|
+V: Ins
+Z4|
+V: Vocal
+"B"d4d4d2c2d2c2|"B"d4a4a4d2c2|"G#m"d4a4a4d2c2|"A#sus4"d4d6c2d2f2|
+V: Ins
+Z4|
+V: Vocal
+"D#m"z4d2c2d4A2z2|"D#m"d2c2d4A2z6|"D#m"d2c2d2c2d4d4|"D#m"d2c2d4A2z6|
+V: Ins
+Z4|
+V: Vocal
+"B"d2c2d2c2d2c2d2c2|"B"d4a4a4d2c2|"G#m"d4a4a4d2c2|"A#sus4"d2c2d4A4d4|
+V: Ins
+Z4|
+V: Vocal
+"D#m"z4d2d2d2d2d2d2|"D#m"d2a2g2f2f4d4|"D#m"z4d2d2d2d2d2d2|"D#m"d2a2g2f2f4d4|
+V: Ins
+Z4|
+V: Vocal
+"B"z4d2d2d2d2d2d2|"B"d2a2g2f2f4d2c2|"G#m"d4a4a4d2c2|"A#sus4"d2c2d4f4d4|
+V: Ins
+Z4|
+% chorus
+V: Vocal
+"D#m"z8a2a2a2a2|"D#m"g2a2b4a8|"D#m"z8g2g2g2g2|"D#m"f2g2f4d8|
+V: Ins
+Z4|
+V: Vocal
+"B"z8a2a2a2a2|"B"g2a2b4a8|"G#m"d4a4g4e4|"A#sus4"f2g2f4"D#m"d8|
+V: Ins
+Z4|
+% verse
+V: Vocal
+"D#m"z2d2d2c2d4A4|"D#m"d2d2d2c2d4A4|"D#m"z4d2c2d4A4|"D#m"d2d2c4d4d2c2|
+V: Ins
+Z4|
+V: Vocal
+"B"d2d2a4a4d2c2|"B"d2d2d2a2a4z2c2|"G#m"d2c2d2c2d2c2d2c2|"A#sus4"f4d8d4|
+V: Ins
+Z4|
+V: Vocal
+"D#m"z4d2d2d2d2d2d2|"D#m"d2d2d4f4A4|"D#m"z4d2d2d2d2d2d2|"D#m"d2d2d4f4A4|
+V: Ins
+Z4|
+V: Vocal
+"B"z4d2d2d2d2d2c2|"B"d2c2d4A4d2c2|"G#m"d4a4a4d2c2|"A#sus4"d2c2d2c2f4d4|
+V: Ins
+Z4|
+V: Vocal
+"D#m"z4d2d2d2d2d2c2|"D#m"d2c2d4A4z4|"D#m"z4d2d2d2d2d2c2|"D#m"d2c2d4f4z4|
+V: Ins
+Z4|
+V: Vocal
+"B"z4d2d2d2d2d2c2|"B"d2c2d4A4d2c2|"G#m"d4a4a2d2d2c2|"A#sus4"d2c2f4d8|
+V: Ins
+Z4|
+% chorus
+V: Vocal
+"D#m"z8a2a2a2a2|"D#m"g2a2b4a8|"D#m"z8g2g2g2g2|"D#m"f2g2f4d8|
+V: Ins
+Z4|
+V: Vocal
+"B"z8a2a2a2a2|"B"g2a2b4a8|"G#m"d4a4g4e4|"A#sus4"f2g2f2e2"D#m"d8|
+V: Ins
+Z4|
+V: Vocal
+"D#m"z16|"D#m"z16|"D#m"z16|"D#m"z16|
+V: Ins
+d4a4g4e4|f2g2f2e2d8|d4a4g4e4|f2g2f2e2d8|
+V: Vocal
+"B"z16|"B"z16|"G#m"d4a4g4e4|"A#sus4"f2g2f2e2"D#m"d8|
+V: Ins
+d4a4g4e4|f2g2f2e2d8|Z2|
+V: Vocal
+"D#m"z16|
+V: Ins
+Z|

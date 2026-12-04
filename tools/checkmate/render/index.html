@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CHECKMATE</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:auto}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="engine.js"></script>
+<script src="actor.js"></script>
+<script src="timeline.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const cv = document.getElementById('c');
+const g = cv.getContext('2d', { willReadFrequently: Q.get('fmt') === 'raw' });
+const post = async (url, body) => { for (let i = 0; ; i++) { try { const r = await fetch(url, { method: 'POST', body }); if (r.ok) return r; } catch (e) { if (i > 20) throw e; } await new Promise(r => setTimeout(r, 200 * (i + 1))); } };
+const log = s => post('/log', String(s));
+window.onerror = (m, s, l, c, e) => { log('ERROR ' + m + ' @' + l + ':' + c + ' ' + (e && e.stack)); };
+const toJpeg = () => new Promise(r => cv.toBlob(r, 'image/jpeg', +(Q.get('q') || .95)));
+(async () => {
+  try {
+    await loadAll(); buildTimeline();
+    const mode = Q.get('mode');
+    if (mode === 'render') {
+      const w = Q.get('w'), fps = +Q.get('fps') || 30, fmt = Q.get('fmt') || 'jpg';
+      let nf = 0, tr = 0, te = 0; const t0 = performance.now();
+      for (;;) {
+        const job = await (await post('/job/' + w)).json();
+        if (!job.id) break;
+        const { id, f0, f1 } = job;
+        const n = await loadImagesFor([[f0 / fps - .5, f1 / fps + .5]]);
+        await post(`/open/${id}?fps=${fps}&w=1920&h=1080&fmt=${fmt}`);
+        let pend = null; const c0 = performance.now();
+        for (let f = f0; f < f1; f++) {
+          const a = performance.now();
+          renderFrame(g, f / fps);
+          const b = performance.now();
+          const body = fmt === 'raw' ? g.getImageData(0, 0, W, H).data : await toJpeg();
+          const ed = performance.now() - b; te += ed; tr += b - a; nf++;
+          if (ed > 300 && Q.get('dbg')) log(`SLOW ${w} f${f} enc ${ed.toFixed(0)}`);
+          if (pend) await pend;
+          pend = post('/frame/' + id, body);
+        }
+        if (pend) await pend;
+        await post('/close/' + id);
+        log(`${w} chunk ${id} f${f0}-${f1} imgs=${n} ${((performance.now() - c0) / (f1 - f0)).toFixed(0)}ms/f`);
+      }
+      log(`STAT ${w} ${nf}f ${((performance.now() - t0) / Math.max(1, nf)).toFixed(1)}ms/f draw ${(tr / Math.max(1, nf)).toFixed(1)} enc ${(te / Math.max(1, nf)).toFixed(1)}`);
+      log('DONE ' + w);
+    } else if (mode === 'prof') {   // 每個圖層單獨計時（讀回 1px 強制 flush）
+      const ts = Q.get('ts').split(',').map(Number);
+      await loadImagesFor(ts.map(t => [t, t]));
+      const sync = () => g.getImageData(0, 0, 1, 1);
+      for (const t of ts) {
+        renderFrame(g, t); sync();
+        let a = performance.now(); renderFrame(g, t); sync(); const tot = performance.now() - a;
+        const rows = [];
+        a = performance.now(); finish(g, t); sync(); rows.push(['finish', performance.now() - a]);
+        for (const l of LAYERS) if (t >= l.t0 && t < l.t1) { a = performance.now(); g.save(); l.draw(g, t); g.restore(); sync();
+          rows.push([l.draw.toString().slice(0, 90).replace(/\s+/g, ' '), performance.now() - a]); }
+        rows.sort((x, y) => y[1] - x[1]);
+        log(`PROF t=${t} total ${tot.toFixed(0)}ms | ` + rows.slice(0, 4).map(r => r[1].toFixed(0) + 'ms ' + r[0]).join(' || '));
+      }
+      log('DONE s');
+    } else if (mode === 'stills') {
+      const ts = Q.get('ts').split(',').map(Number);
+      await loadImagesFor(ts.map(t => [t, t]));
+      for (const t of ts) {
+        renderFrame(g, t);
+        const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+        await post('/still/t_' + t.toFixed(2).replace('.', '_'), blob);
+      }
+      log('DONE s');
+    } else { const t = +(Q.get('t') || 0); await loadImagesFor([[t, t]]); renderFrame(g, t); document.title = 'ready'; }
+  } catch (e) { log('ERROR ' + e + ' ' + e.stack); log('DONE ' + (Q.get('w') ?? 's')); }
+})();
+</script></body></html>
